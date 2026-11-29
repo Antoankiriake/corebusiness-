@@ -19,3 +19,10 @@ The `CORE` layer encapsulates the application's rules, states, and domain logic 
 - Ability debuff total: `dmg_ability = sum(debuffs)`
 - Magic damage: `max(0, (dmg_flat * max(0, 1 - res_tgt + res_pen) + bonus_flat) * max(0, bonus_prof - dmg_ability))`
 - A character with `health > 0` is alive (`ALIVE`); at `0` or below they are defeated (`DEFEATED`).
+
+
+### Deployment & Packaging
+- **Entry Point & Core Module:** `main.py` runs `Game`, `Turn`, and `ActionId` from `corebusiness_logic.py` using Python standard library modules (`abc`, `dataclasses`, `enum`).
+- **Build Output:** Standalone release executable `CoreBusinessGame.exe` built via PyInstaller (`--onefile --clean`).
+- **Dependencies:** No extra runtime packages required for the built `.exe`; Python 3.10+ and `pyinstaller` are only needed when building from source.
+- **Submission:** Published via a GitHub Release asset and/or uploaded directly with the assignment.
