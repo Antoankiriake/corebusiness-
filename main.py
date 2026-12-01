@@ -1,18 +1,16 @@
-from corebusiness_logic import ActionId, Game
+import sys
 
 
 def main() -> None:
-    game = Game()
-    config = game.setup_game()
-    game.start_game(config)
-
-    hero, enemy = config.characters[0], config.characters[1]
-
-    game.turn.begin_turn()
-    print(game.turn.act(ActionId.ATTACK, hero, enemy))
-
-    game.turn.begin_turn()
-    print(game.turn.act(ActionId.ABILITY, hero, enemy, ability_index=0))
+    if "--cli" in sys.argv:
+        import cli
+        cli.run()
+    else:
+        import tkinter as tk
+        from gui import App
+        root = tk.Tk()
+        App(root)
+        root.mainloop()
 
 
 if __name__ == "__main__":
